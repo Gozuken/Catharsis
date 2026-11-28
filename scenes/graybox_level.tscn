@@ -1,0 +1,380 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/block.gd" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/debug_hud.gd" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/world/spikes.gd" id="5_spikes"]
+[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="6_checkpoint"]
+[ext_resource type="Script" path="res://scripts/world/training_dummy.gd" id="7_dummy"]
+[ext_resource type="Script" path="res://scripts/world/goal.gd" id="8_goal"]
+
+[node name="GrayboxLevel" type="Node2D"]
+script = ExtResource("1_level")
+bounds = Rect2(-16, -420, 4432, 780)
+
+[node name="Blocks" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Blocks"]
+position = Vector2(-16, -420)
+script = ExtResource("2_block")
+size = Vector2(16, 780)
+
+[node name="WallRight" type="StaticBody2D" parent="Blocks"]
+position = Vector2(4400, -420)
+script = ExtResource("2_block")
+size = Vector2(16, 780)
+
+[node name="Floor0" type="StaticBody2D" parent="Blocks"]
+position = Vector2(0, 300)
+script = ExtResource("2_block")
+size = Vector2(640, 60)
+
+[node name="Block1" type="StaticBody2D" parent="Blocks"]
+position = Vector2(240, 276)
+script = ExtResource("2_block")
+size = Vector2(48, 24)
+
+[node name="Block2" type="StaticBody2D" parent="Blocks"]
+position = Vector2(352, 252)
+script = ExtResource("2_block")
+size = Vector2(64, 48)
+
+[node name="Block3" type="StaticBody2D" parent="Blocks"]
+position = Vector2(704, 300)
+script = ExtResource("2_block")
+size = Vector2(112, 60)
+
+[node name="Block4" type="StaticBody2D" parent="Blocks"]
+position = Vector2(864, 268)
+script = ExtResource("2_block")
+size = Vector2(112, 92)
+
+[node name="Floor2" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1040, 300)
+script = ExtResource("2_block")
+size = Vector2(1040, 60)
+
+[node name="Block5" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1640, 252)
+script = ExtResource("2_block")
+size = Vector2(64, 48)
+
+[node name="Block6" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1820, 204)
+script = ExtResource("2_block")
+size = Vector2(96, 16)
+
+[node name="Block7" type="StaticBody2D" parent="Blocks"]
+position = Vector2(2224, 300)
+script = ExtResource("2_block")
+size = Vector2(128, 60)
+
+[node name="HighLedge" type="StaticBody2D" parent="Blocks"]
+position = Vector2(2352, 188)
+script = ExtResource("2_block")
+size = Vector2(272, 172)
+
+[node name="ShaftLeftWall" type="StaticBody2D" parent="Blocks"]
+position = Vector2(2496, -300)
+script = ExtResource("2_block")
+size = Vector2(64, 440)
+
+[node name="UpperFloor" type="StaticBody2D" parent="Blocks"]
+position = Vector2(2624, -100)
+script = ExtResource("2_block")
+size = Vector2(416, 460)
+
+[node name="ClimbTower" type="StaticBody2D" parent="Blocks"]
+position = Vector2(3040, -228)
+script = ExtResource("2_block")
+size = Vector2(160, 588)
+
+[node name="CombatFloor" type="StaticBody2D" parent="Blocks"]
+position = Vector2(3200, -100)
+script = ExtResource("2_block")
+size = Vector2(320, 460)
+
+[node name="PogoFloor" type="StaticBody2D" parent="Blocks"]
+position = Vector2(3520, -100)
+script = ExtResource("2_block")
+size = Vector2(288, 460)
+
+[node name="ChainStart" type="StaticBody2D" parent="Blocks"]
+position = Vector2(3808, -100)
+script = ExtResource("2_block")
+size = Vector2(72, 460)
+
+[node name="PitFloor" type="StaticBody2D" parent="Blocks"]
+position = Vector2(3880, 0)
+script = ExtResource("2_block")
+size = Vector2(176, 360)
+
+[node name="FinalFloor" type="StaticBody2D" parent="Blocks"]
+position = Vector2(4056, -100)
+script = ExtResource("2_block")
+size = Vector2(344, 460)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Spikes1" type="Area2D" parent="Hazards"]
+position = Vector2(1400, 292)
+script = ExtResource("5_spikes")
+size = Vector2(48, 8)
+
+[node name="Spikes2" type="Area2D" parent="Hazards"]
+position = Vector2(1520, 292)
+script = ExtResource("5_spikes")
+size = Vector2(64, 8)
+
+[node name="Spikes3" type="Area2D" parent="Hazards"]
+position = Vector2(1704, 292)
+script = ExtResource("5_spikes")
+size = Vector2(64, 8)
+
+[node name="Spikes4" type="Area2D" parent="Hazards"]
+position = Vector2(1820, 220)
+script = ExtResource("5_spikes")
+size = Vector2(96, 8)
+pointing_down = true
+
+[node name="Spikes5" type="Area2D" parent="Hazards"]
+position = Vector2(1856, 292)
+script = ExtResource("5_spikes")
+size = Vector2(24, 8)
+
+[node name="Spikes6" type="Area2D" parent="Hazards"]
+position = Vector2(3520, -108)
+script = ExtResource("5_spikes")
+size = Vector2(256, 8)
+
+[node name="Spikes7" type="Area2D" parent="Hazards"]
+position = Vector2(3880, -8)
+script = ExtResource("5_spikes")
+size = Vector2(176, 8)
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="Checkpoint1" type="Area2D" parent="Checkpoints"]
+position = Vector2(32, 252)
+script = ExtResource("6_checkpoint")
+size = Vector2(16, 48)
+
+[node name="Checkpoint2" type="Area2D" parent="Checkpoints"]
+position = Vector2(1292, 252)
+script = ExtResource("6_checkpoint")
+size = Vector2(16, 48)
+
+[node name="Checkpoint3" type="Area2D" parent="Checkpoints"]
+position = Vector2(1952, 252)
+script = ExtResource("6_checkpoint")
+size = Vector2(16, 48)
+
+[node name="Checkpoint4" type="Area2D" parent="Checkpoints"]
+position = Vector2(2584, 140)
+script = ExtResource("6_checkpoint")
+size = Vector2(16, 48)
+
+[node name="Checkpoint5" type="Area2D" parent="Checkpoints"]
+position = Vector2(2672, -148)
+script = ExtResource("6_checkpoint")
+size = Vector2(16, 48)
+
+[node name="Checkpoint6" type="Area2D" parent="Checkpoints"]
+position = Vector2(3222, -148)
+script = ExtResource("6_checkpoint")
+size = Vector2(16, 48)
+
+[node name="Checkpoint7" type="Area2D" parent="Checkpoints"]
+position = Vector2(3832, -148)
+script = ExtResource("6_checkpoint")
+size = Vector2(16, 48)
+
+[node name="Goal" type="Area2D" parent="Checkpoints"]
+position = Vector2(4320, -148)
+script = ExtResource("8_goal")
+size = Vector2(48, 48)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Dummy1" type="Node2D" parent="Enemies"]
+position = Vector2(3380, -100)
+script = ExtResource("7_dummy")
+max_hp = 3
+respawn_time = 2.5
+
+[node name="Dummy2" type="Node2D" parent="Enemies"]
+position = Vector2(3568, -136)
+script = ExtResource("7_dummy")
+max_hp = 3
+respawn_time = 2.0
+
+[node name="Dummy3" type="Node2D" parent="Enemies"]
+position = Vector2(3648, -136)
+script = ExtResource("7_dummy")
+max_hp = 3
+respawn_time = 2.0
+
+[node name="Dummy4" type="Node2D" parent="Enemies"]
+position = Vector2(3728, -136)
+script = ExtResource("7_dummy")
+max_hp = 3
+respawn_time = 2.0
+
+[node name="Dummy5" type="Node2D" parent="Enemies"]
+position = Vector2(3950, -140)
+script = ExtResource("7_dummy")
+max_hp = 1
+respawn_time = 1.0
+
+[node name="Labels" type="Node2D" parent="."]
+
+[node name="Label1" type="Label" parent="Labels"]
+offset_left = 16.0
+offset_top = 150.0
+offset_right = 316.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "A/D kos   W zipla (basili tut = yuksek)"
+
+[node name="Label2" type="Label" parent="Labels"]
+offset_left = 16.0
+offset_top = 162.0
+offset_right = 316.0
+offset_bottom = 174.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "Shift dash   Space tutun/tirman   J veya sol tik vur"
+
+[node name="Label3" type="Label" parent="Labels"]
+offset_left = 16.0
+offset_top = 174.0
+offset_right = 316.0
+offset_bottom = 186.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "R son checkpoint   F2 bastan   F1 debug"
+
+[node name="Label4" type="Label" parent="Labels"]
+offset_left = 660.0
+offset_top = 200.0
+offset_right = 960.0
+offset_bottom = 212.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "Bosluklar"
+
+[node name="Label5" type="Label" parent="Labels"]
+offset_left = 1380.0
+offset_top = 210.0
+offset_right = 1680.0
+offset_bottom = 222.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "Dikenler: tek vurus = olum"
+
+[node name="Label6" type="Label" parent="Labels"]
+offset_left = 1780.0
+offset_top = 180.0
+offset_right = 2080.0
+offset_bottom = 192.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "Kisa zipla! (W'ye kisa bas)"
+
+[node name="Label7" type="Label" parent="Labels"]
+offset_left = 2060.0
+offset_top = 220.0
+offset_right = 2360.0
+offset_bottom = 232.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "144 px: zipla + dash"
+
+[node name="Label8" type="Label" parent="Labels"]
+offset_left = 2250.0
+offset_top = 140.0
+offset_right = 2550.0
+offset_bottom = 152.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "112 px duvar: zipla + yukari dash"
+
+[node name="Label9" type="Label" parent="Labels"]
+offset_left = 2430.0
+offset_top = -40.0
+offset_right = 2730.0
+offset_bottom = -28.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "Duvar ziplamasi:"
+
+[node name="Label10" type="Label" parent="Labels"]
+offset_left = 2430.0
+offset_top = -28.0
+offset_right = 2730.0
+offset_bottom = -16.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "duvara bas + W"
+
+[node name="Label11" type="Label" parent="Labels"]
+offset_left = 2740.0
+offset_top = -250.0
+offset_right = 3040.0
+offset_bottom = -238.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "Space basili: tutun, W/S tirman. Stamina biter!"
+
+[node name="Label12" type="Label" parent="Labels"]
+offset_left = 3260.0
+offset_top = -170.0
+offset_right = 3560.0
+offset_bottom = -158.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "J / sol tik: vur (3 vurus)"
+
+[node name="Label13" type="Label" parent="Labels"]
+offset_left = 3520.0
+offset_top = -190.0
+offset_right = 3820.0
+offset_bottom = -178.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "Asagi vurus (S + J) ile sek"
+
+[node name="Label14" type="Label" parent="Labels"]
+offset_left = 3820.0
+offset_top = -210.0
+offset_right = 4120.0
+offset_bottom = -198.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "Oldurmek dash'i yeniler:"
+
+[node name="Label15" type="Label" parent="Labels"]
+offset_left = 3820.0
+offset_top = -198.0
+offset_right = 4120.0
+offset_bottom = -186.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "zipla, dash, vur, tekrar dash"
+
+[node name="Label16" type="Label" parent="Labels"]
+offset_left = 4250.0
+offset_top = -170.0
+offset_right = 4550.0
+offset_bottom = -158.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "Bitis"
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(40, 300)
+
+[node name="DebugHUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud")

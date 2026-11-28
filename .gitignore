@@ -1,0 +1,12 @@
+# Godot 4 cache / import data
+.godot/
+/android/
+
+# Exports / builds
+/build/
+/export/
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,203 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/block.gd" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/debug_hud.gd" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/world/spikes.gd" id="5_spikes"]
+[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="6_checkpoint"]
+[ext_resource type="Script" path="res://scripts/world/training_dummy.gd" id="7_dummy"]
+[ext_resource type="Script" path="res://scripts/world/goal.gd" id="8_goal"]
+
+[node name="TestRoom" type="Node2D"]
+script = ExtResource("1_level")
+bounds = Rect2(-16, -400, 2432, 760)
+
+[node name="Blocks" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Blocks"]
+position = Vector2(-16, -200)
+script = ExtResource("2_block")
+size = Vector2(16, 560)
+
+[node name="WallRight" type="StaticBody2D" parent="Blocks"]
+position = Vector2(2400, -200)
+script = ExtResource("2_block")
+size = Vector2(16, 560)
+
+[node name="Floor1" type="StaticBody2D" parent="Blocks"]
+position = Vector2(0, 300)
+script = ExtResource("2_block")
+size = Vector2(560, 60)
+
+[node name="Pillar24" type="StaticBody2D" parent="Blocks"]
+position = Vector2(170, 276)
+script = ExtResource("2_block")
+size = Vector2(48, 24)
+
+[node name="Pillar40" type="StaticBody2D" parent="Blocks"]
+position = Vector2(250, 260)
+script = ExtResource("2_block")
+size = Vector2(48, 40)
+
+[node name="Pillar56" type="StaticBody2D" parent="Blocks"]
+position = Vector2(330, 244)
+script = ExtResource("2_block")
+size = Vector2(48, 56)
+
+[node name="Pillar72" type="StaticBody2D" parent="Blocks"]
+position = Vector2(410, 228)
+script = ExtResource("2_block")
+size = Vector2(48, 72)
+
+[node name="Block1" type="StaticBody2D" parent="Blocks"]
+position = Vector2(608, 300)
+script = ExtResource("2_block")
+size = Vector2(112, 60)
+
+[node name="Block2" type="StaticBody2D" parent="Blocks"]
+position = Vector2(800, 300)
+script = ExtResource("2_block")
+size = Vector2(112, 60)
+
+[node name="Block3" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1024, 300)
+script = ExtResource("2_block")
+size = Vector2(536, 60)
+
+[node name="LowCeiling" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1080, 230)
+script = ExtResource("2_block")
+size = Vector2(160, 16)
+
+[node name="Step1" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1300, 250)
+script = ExtResource("2_block")
+size = Vector2(64, 12)
+
+[node name="Step2" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1400, 204)
+script = ExtResource("2_block")
+size = Vector2(64, 12)
+
+[node name="Step3" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1300, 158)
+script = ExtResource("2_block")
+size = Vector2(64, 12)
+
+[node name="Step4" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1400, 112)
+script = ExtResource("2_block")
+size = Vector2(64, 12)
+
+[node name="Step5" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1300, 66)
+script = ExtResource("2_block")
+size = Vector2(64, 12)
+
+[node name="Block4" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1704, 300)
+script = ExtResource("2_block")
+size = Vector2(136, 60)
+
+[node name="HighLedge" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1840, 188)
+script = ExtResource("2_block")
+size = Vector2(160, 172)
+
+[node name="Block5" type="StaticBody2D" parent="Blocks"]
+position = Vector2(2176, 300)
+script = ExtResource("2_block")
+size = Vector2(224, 60)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Dummy1" type="Node2D" parent="Enemies"]
+position = Vector2(120, 300)
+script = ExtResource("7_dummy")
+max_hp = 3
+respawn_time = 2.5
+
+[node name="Labels" type="Node2D" parent="."]
+
+[node name="Label1" type="Label" parent="Labels"]
+offset_left = 16.0
+offset_top = 240.0
+offset_right = 316.0
+offset_bottom = 252.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "Oyun alani: serbest deneme"
+
+[node name="Label2" type="Label" parent="Labels"]
+offset_left = 170.0
+offset_top = 190.0
+offset_right = 470.0
+offset_bottom = 202.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "Yukseklik: 24 / 40 / 56 / 72 (72 = kenar tutunma)"
+
+[node name="Label3" type="Label" parent="Labels"]
+offset_left = 590.0
+offset_top = 240.0
+offset_right = 890.0
+offset_bottom = 252.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "Bosluk: 48 / 80 / 112 px"
+
+[node name="Label4" type="Label" parent="Labels"]
+offset_left = 1080.0
+offset_top = 200.0
+offset_right = 1380.0
+offset_bottom = 212.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "Alcak tavan"
+
+[node name="Label5" type="Label" parent="Labels"]
+offset_left = 1300.0
+offset_top = 30.0
+offset_right = 1600.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "Kule (46 px aralik)"
+
+[node name="Label6" type="Label" parent="Labels"]
+offset_left = 1570.0
+offset_top = 220.0
+offset_right = 1870.0
+offset_bottom = 232.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "144 px: zipla + dash"
+
+[node name="Label7" type="Label" parent="Labels"]
+offset_left = 1846.0
+offset_top = 150.0
+offset_right = 2146.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "112 px duvar: zipla + yukari dash"
+
+[node name="Label8" type="Label" parent="Labels"]
+offset_left = 2180.0
+offset_top = 250.0
+offset_right = 2480.0
+offset_bottom = 262.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "176 px: zipla + dash"
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(48, 300)
+
+[node name="DebugHUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud")
