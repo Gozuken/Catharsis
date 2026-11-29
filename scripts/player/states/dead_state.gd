@@ -12,6 +12,7 @@ func enter(_previous: int) -> void:
 	p.deaths += 1
 	_time_left = Tuning.feel_respawn_delay
 	p.camera.shake(Tuning.feel_shake_death, 0.15)
+	Sfx.play("death")
 	p.died.emit()
 
 

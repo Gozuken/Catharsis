@@ -13,6 +13,8 @@ var jump_pressed := false
 var jump_held := false
 var dash_pressed := false
 var attack_pressed := false
+var lunge_pressed := false
+var feast_pressed := false
 var grab_held := false
 var reset_pressed := false
 var fly_toggle_pressed := false
@@ -53,6 +55,8 @@ func _sample_devices() -> void:
 	jump_held = Input.is_action_pressed("jump")
 	dash_pressed = Input.is_action_just_pressed("dash")
 	attack_pressed = Input.is_action_just_pressed("attack")
+	lunge_pressed = Input.is_action_just_pressed("lunge")
+	feast_pressed = Input.is_action_just_pressed("feast")
 	grab_held = Input.is_action_pressed("grab")
 	reset_pressed = Input.is_action_just_pressed("reset")
 	fly_toggle_pressed = Input.is_action_just_pressed("debug_fly")
@@ -68,6 +72,8 @@ func _sample_scripted() -> void:
 	jump_held = _held(&"jump") == 1
 	dash_pressed = _just_pressed(&"dash")
 	attack_pressed = _just_pressed(&"attack")
+	lunge_pressed = _just_pressed(&"lunge")
+	feast_pressed = _just_pressed(&"feast")
 	grab_held = _held(&"grab") == 1
 	reset_pressed = _just_pressed(&"reset")
 	fly_toggle_pressed = _just_pressed(&"debug_fly")

@@ -84,6 +84,7 @@ func _update_shake(delta: float) -> void:
 
 ## Starts a shake unless a stronger one is already running.
 func shake(strength: float, duration: float) -> void:
+	strength *= Settings.screenshake  # GDD 6.4: reduced screenshake option.
 	if strength <= 0.0 or duration <= 0.0:
 		return
 	var current := _shake_strength * (_shake_left / _shake_duration) if _shake_left > 0.0 else 0.0

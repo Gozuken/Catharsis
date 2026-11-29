@@ -26,6 +26,7 @@ func enter(_previous: int) -> void:
 	else:
 		_aim = Aim.FORWARD
 	_place_hitbox()
+	Sfx.play("swing", -6.0)
 
 
 func exit(_next: int) -> void:
@@ -37,6 +38,12 @@ func physics_update(delta: float) -> int:
 	var p := player
 	if p.wants_dash():
 		return Player.State.DASH
+	# The swing must come out before a lunge can take over, so a strike is never lost.
+	if _time >= Tuning.attack_startup + Tuning.attack_active:
+		if p.wants_feast():
+			return Player.State.FEAST
+		if p.wants_lunge():
+			return Player.State.LUNGE
 
 	_time += delta
 	var active_from := Tuning.attack_startup
@@ -58,7 +65,7 @@ func physics_update(delta: float) -> int:
 
 func _place_hitbox() -> void:
 	var p := player
-	var reach := Tuning.attack_reach
+	var reach := Tuning.attack_reach * Progress.mod_mult("attack_reach_mult")
 	var half_w := Player.BODY_SIZE.x * 0.5
 	var body_h := Player.BODY_SIZE.y
 	var rect_shape := p.attack_shape.shape as RectangleShape2D
@@ -68,7 +75,7 @@ func _place_hitbox() -> void:
 			p.attack_shape.position = Vector2(0.0, -body_h - reach * 0.5 + 4.0)
 		Aim.DOWN:
 			# Bigger than the others: hitting downward while falling is the hard one.
-			var down_reach := Tuning.attack_down_reach
+			var down_reach := Tuning.attack_down_reach * Progress.mod_mult("attack_reach_mult")
 			rect_shape.size = Vector2(Tuning.attack_down_width, down_reach)
 			p.attack_shape.position = Vector2(0.0, down_reach * 0.5 - 4.0)
 		_:
@@ -98,4 +105,4 @@ func _apply_hits() -> void:
 			continue
 		if _aim == Aim.DOWN:
 			p.pogo()
-		p.on_attack_landed(result == Hurtbox.Result.KILLED)
+		p.on_attack_landed(result == Hurtbox.Result.KILLED, hurtbox.get_parent() as Node2D, &"attack")

@@ -23,8 +23,10 @@ func enter(_previous: int) -> void:
 	p.dash_buffer = 0.0
 	p.wall_jump_lock = 0.0
 	p.jump_cut_armed = false
-	_time_left = Tuning.dash_duration
+	# Dashing toward a marked enemy (and in frenzy) goes further: same speed, longer.
+	_time_left = Tuning.dash_duration * p.kit.dash_mult(_dir)
 	_start = p.global_position
+	p.on_dash_started()
 	p.velocity = _dir * Tuning.dash_speed
 
 

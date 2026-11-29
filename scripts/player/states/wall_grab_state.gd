@@ -24,6 +24,8 @@ func physics_update(delta: float) -> int:
 	var p := player
 	if p.wants_dash():
 		return Player.State.DASH
+	if p.wants_lunge():
+		return Player.State.LUNGE
 
 	if p.jump_buffer > 0.0:
 		if p.input.move.x == -_wall and p.try_wall_jump():

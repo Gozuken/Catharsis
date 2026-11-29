@@ -61,6 +61,47 @@ var attack_ground_control := 0.25
 var attack_air_control := 0.6
 var attack_pogo_speed := 330.0
 
+var duelist_mark_max := 2.0
+var duelist_mark_duration := 5.0
+var duelist_mark_range := 220.0
+var duelist_mark_speed_mult := 1.2
+var duelist_mark_dash_mult := 1.3
+
+var lunge_range := 120.0
+var lunge_speed := 560.0
+var lunge_damage := 2.0
+var lunge_cooldown := 1.2
+var lunge_buffer := 0.1
+var lunge_iframes := 0.12
+var lunge_bounce_x := 90.0
+var lunge_bounce_y := 210.0
+var lunge_whiff_mult := 0.6
+var lunge_hit_radius := 14.0
+
+var frenzy_max := 100.0
+var frenzy_fill_marked_hit := 8.0
+var frenzy_fill_marked_kill := 35.0
+var frenzy_fill_kill := 15.0
+var frenzy_fill_feast := 20.0
+var frenzy_decay_delay := 1.5
+var frenzy_decay_rate := 20.0
+var frenzy_duration := 6.0
+var frenzy_cooldown := 3.0
+var frenzy_speed_mult := 1.25
+var frenzy_dash_mult := 1.2
+var frenzy_haze := 0.14
+var frenzy_hitstop := 0.12
+
+var feast_range := 72.0
+var feast_window := 1.6
+var feast_speed := 520.0
+var feast_iframes := 0.8
+var feast_sated_time := 3.0
+var feast_sated_speed_mult := 1.15
+var feast_buffer := 0.1
+
+var blood_dash_damage := 1.0
+
 var forgiveness_coyote_time := 0.10
 var forgiveness_jump_buffer := 0.12
 

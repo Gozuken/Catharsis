@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/zone.gd" id="1_zone"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/debug_hud.gd" id="3_hud"]
+
+[node name="Zone1" type="Node2D"]
+script = ExtResource("1_zone")
+level_id = "zone1"
+level_name = "The Ashen Ward"
+map_path = "res://data/zone1.txt"
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="DebugHud" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
