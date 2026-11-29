@@ -16,8 +16,7 @@ func enter(_previous: int) -> void:
 		p.facing = _wall
 	p.velocity = Vector2.ZERO
 	p.jump_cut_armed = false
-	p.refill_dash()  # GDD 3.1: a wall grab refills the dash.
-	p.allow_any_wall_jump()
+	p.on_wall_grabbed(_wall)  # GDD 3.1: a wall grab refills the dash (once per wall).
 
 
 func physics_update(delta: float) -> int:
@@ -29,6 +28,9 @@ func physics_update(delta: float) -> int:
 
 	if p.jump_buffer > 0.0:
 		if p.input.move.x == -_wall and p.try_wall_jump():
+			# Costs stamina, or jumping off and re-grabbing the same wall would
+			# climb any height almost for free.
+			p.stamina = maxf(p.stamina - Tuning.climb_jump_cost, 0.0)
 			p.move()
 			return p.resolve_free_state()
 		p.jump_buffer = 0.0  # W while climbing means "up", not a delayed jump.

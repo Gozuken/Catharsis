@@ -27,6 +27,8 @@ func enter(_previous: int) -> void:
 			aim.y = 0.0
 		_dir = aim.normalized()
 		reach *= Tuning.lunge_whiff_mult
+		if not p.is_on_floor():
+			kit.air_whiff_used = true
 	if absf(_dir.x) > 0.1:
 		p.facing = int(signf(_dir.x))
 	_time = 0.0

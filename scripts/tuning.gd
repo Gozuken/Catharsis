@@ -40,6 +40,8 @@ var wall_jump_lockout := 0.12
 var climb_stamina_max := 110.0
 var climb_grab_drain := 10.0
 var climb_up_drain := 45.0
+## Stamina spent by a wall jump made while grabbing (Celeste: a quarter of the bar).
+var climb_jump_cost := 27.5
 var climb_up_speed := 80.0
 var climb_down_speed := 120.0
 

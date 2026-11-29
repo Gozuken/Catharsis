@@ -76,9 +76,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not event.is_pressed() or event.is_echo():
 		return
+	# Mark the event handled first: picking a heart or going back changes the
+	# scene, and after that this node has no viewport any more.
+	get_viewport().set_input_as_handled()
 	if not _choosing:
 		_start_choice()
-		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"):
 		_selected = posmod(_selected - 1, HEARTS.size())
@@ -97,7 +99,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			Sfx.play("ui_back")
 	elif event.is_action_pressed("ui_cancel"):
 		Game.goto_main_menu()
-	get_viewport().set_input_as_handled()
 
 
 func _draw() -> void:

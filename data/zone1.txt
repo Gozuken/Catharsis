@@ -19,7 +19,7 @@
 @sign In the air, {move_down} + {attack} strikes down and bounces
 @sign Chargers stun themselves on walls
 @sign Blood Dash: dash through a marked foe to cut it
-@sign Jump from wall to wall. The same wall twice needs a grab or a landing
+@sign Jump from wall to wall. The same wall twice needs a landing
 @sign Equip modifiers from the pause menu ({pause})
 @map
 #                                                                                                                                                                                                                                                                     #######################################                             #                                      #                                                                                                                                                                                                                                                              #                                      #     #

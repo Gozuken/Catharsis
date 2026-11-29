@@ -96,6 +96,9 @@ var _jump_peak_y := 0.0
 ## refused until the player lands, grabs or mantles, so a single wall cannot be
 ## climbed by repeated wall jumps (GDD 3.1).
 var _last_wall_jump_side := 0
+## Wall whose grab last refilled the dash; the same wall refills it again only
+## after a landing or a mantle (otherwise grab, dash up, grab climbs forever).
+var _grab_refill_side := 0
 ## True while "up" is still held from the press that started the current jump.
 ## W is both jump and up, so that hold must not tilt a dash or attack upward.
 var _up_held_from_jump := false
@@ -256,10 +259,21 @@ func refill_all() -> void:
 ## Lets the next wall jump use either wall again (after landing, grabbing or mantling).
 func allow_any_wall_jump() -> void:
 	_last_wall_jump_side = 0
+	_grab_refill_side = 0
+
+
+## Called when grabbing a wall. The first grab of a wall refills the dash (GDD 3.1);
+## grabbing the same wall again does not, and it never lifts the same-wall rule
+## for wall jumps. Only landing, mantling or the other wall do.
+func on_wall_grabbed(side: int) -> void:
+	if side != 0 and side != _grab_refill_side:
+		_grab_refill_side = side
+		refill_dash()
 
 
 func refill_dash() -> void:
 	dash_charges = max_dash_charges()
+	kit.air_whiff_used = false
 
 
 ## Dash charges including the assist bonus.
@@ -362,6 +376,7 @@ func on_attack_landed(killed: bool, target: Node2D = null, source: StringName = 
 	if killed:
 		refill_dash()  # GDD 3.1: a kill refills the dash.
 	var was_marked := kit.on_hit(target, killed)
+	kit.air_whiff_used = false
 	Hitstop.freeze(Tuning.feel_hitstop_kill if killed else Tuning.feel_hitstop_hit)
 	camera.shake(Tuning.feel_shake_kill if killed else Tuning.feel_shake_hit, 0.12)
 	Sfx.play("kill" if killed else "hit")
@@ -405,7 +420,9 @@ func wants_attack() -> bool:
 
 
 func wants_lunge() -> bool:
-	return kit.lunge_buffer > 0.0 and kit.lunge_ready()
+	if kit.lunge_buffer <= 0.0 or not kit.lunge_ready():
+		return false
+	return not kit.air_whiff_used or is_on_floor() or kit.find_lunge_target() != null
 
 
 func wants_feast() -> bool:

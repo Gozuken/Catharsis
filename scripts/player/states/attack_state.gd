@@ -79,8 +79,10 @@ func _place_hitbox() -> void:
 			rect_shape.size = Vector2(Tuning.attack_down_width, down_reach)
 			p.attack_shape.position = Vector2(0.0, down_reach * 0.5 - 4.0)
 		_:
-			rect_shape.size = Vector2(reach, THICKNESS)
-			p.attack_shape.position = Vector2(p.facing * (half_w + reach * 0.5), -body_h * 0.5)
+			# Starts at the body's center, so a target the player is overlapping
+			# (common right after a dash) is still hit.
+			rect_shape.size = Vector2(half_w + reach, THICKNESS)
+			p.attack_shape.position = Vector2(p.facing * (half_w + reach) * 0.5, -body_h * 0.5)
 
 
 func _aim_vector() -> Vector2:

@@ -22,6 +22,10 @@ var frenzy := BuildupBar.new()
 var marks: Array = []
 var lunge_cooldown := 0.0
 var lunge_buffer := 0.0
+## A lunge with no target, started in the air, can be used once per airtime
+## (refilled with the dash and by any hit). Without this, frenzy's free lunges
+## could chain in mid-air and fly over the level.
+var air_whiff_used := false
 var feast_buffer := 0.0
 ## Invulnerable to enemy attacks while > 0 (lunge, feast).
 var iframes := 0.0

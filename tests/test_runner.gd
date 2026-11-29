@@ -68,6 +68,7 @@ func _run() -> void:
 	_begin("down strike while jump is held"); await _setup(); await _test_down_strike_with_jump_held(); await _end()
 	_begin("debug fly ignores gravity and walls"); await _setup(); await _test_debug_fly(); await _end()
 	_begin("climb drains stamina"); await _setup(); await _test_climb(); await _end()
+	_begin("wall jump from a grab costs stamina"); await _setup(); await _test_grab_jump_cost(); await _end()
 	_begin("mantle onto ledge"); await _setup(); await _test_mantle(); await _end()
 	_begin("three hits kill a dummy"); await _setup(); await _test_attack_kills_dummy(); await _end()
 	_begin("kill refills dash in the air"); await _setup(); await _test_kill_refills_dash(); await _end()
@@ -83,6 +84,7 @@ func _run() -> void:
 	_begin("lunge resets on a marked hit"); await _setup(); await _test_lunge_reset(); await _end()
 	_begin("lunge whiff goes on cooldown"); await _setup(); await _test_lunge_whiff(); await _end()
 	_begin("frenzy: speed, free lunge, cooldown"); await _setup(); await _test_frenzy(); await _end()
+	_begin("frenzy: one air whiff per jump"); await _setup(); await _test_frenzy_air_whiff(); await _end()
 	_begin("frenzy decays without hits"); await _setup(); await _test_frenzy_decay(); await _end()
 	_begin("marked kill fills frenzy more"); await _setup(); await _test_marked_kill_fill(); await _end()
 	_begin("feast needs the unlock"); await _setup(); await _test_feast_locked(); await _end()
@@ -277,6 +279,21 @@ func _test_climb() -> void:
 	_check(let_go and p.stamina <= 0.0, "let go when stamina ran out")
 
 
+func _test_grab_jump_cost() -> void:
+	await _place(Vector2(WALL_X - Player.BODY_SIZE.x * 0.5 - 1.0, FLOOR_Y - 120.0))
+	p.input.press(&"grab")
+	await _frames(3)
+	_check(p.state == Player.State.WALL_GRAB, "state WALL_GRAB, got %s" % p.state_name())
+	var before := p.stamina
+	p.input.press(&"move_left")
+	p.input.press(&"jump")
+	await _frames(2)
+	p.input.release(&"jump")
+	_check(p.state != Player.State.WALL_GRAB, "jumped off the wall, state %s" % p.state_name())
+	_check(before - p.stamina >= Tuning.climb_jump_cost - 0.01,
+		"stamina %.1f -> %.1f, cost %.1f" % [before, p.stamina, Tuning.climb_jump_cost])
+
+
 func _test_mantle() -> void:
 	await _place(Vector2(LEDGE_RIGHT + Player.BODY_SIZE.x * 0.5, FLOOR_Y))
 	p.input.press(&"move_left")
@@ -465,6 +482,27 @@ func _test_frenzy() -> void:
 	_check(p.kit.frenzy.phase == BuildupBar.Phase.COOLDOWN, "frenzy ended into cooldown")
 	p.kit.frenzy.fill(50.0)
 	_check(p.kit.frenzy.value == 0.0, "no filling during cooldown")
+
+
+func _test_frenzy_air_whiff() -> void:
+	await _place(Vector2(-200.0, FLOOR_Y - 150.0))
+	p.kit.frenzy.fill(Tuning.frenzy_max)
+	p.input.press(&"move_up")
+	p.input.press(&"lunge")
+	await _frames(1)
+	p.input.release(&"lunge")
+	_check(p.state == Player.State.LUNGE, "first air whiff started")
+	await _until(func() -> bool: return p.state != Player.State.LUNGE, 30)
+	p.input.press(&"lunge")
+	await _frames(1)
+	p.input.release(&"lunge")
+	_check(p.state != Player.State.LUNGE, "no second air whiff, got %s" % p.state_name())
+	p.input.release_all()
+	var landed := await _until(func() -> bool: return p.is_on_floor(), 120)
+	_check(landed, "landed")
+	p.input.press(&"lunge")
+	await _frames(1)
+	_check(p.state == Player.State.LUNGE, "lunge again after landing")
 
 
 func _test_frenzy_decay() -> void:

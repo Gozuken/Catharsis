@@ -122,7 +122,7 @@ const TR := {
 	"In the air, {move_down} + {attack} strikes down and bounces": "Havada {move_down} + {attack} aşağı vurur ve sektirir",
 	"Chargers stun themselves on walls": "Boğa düşmanlar duvara çarpınca sersemler",
 	"Blood Dash: dash through a marked foe to cut it": "Kan Dash'i: işaretli düşmanın içinden dash at, kes",
-	"Jump from wall to wall. The same wall twice needs a grab or a landing": "Duvardan duvara zıpla. Aynı duvar iki kez için tutun ya da yere bas",
+	"Jump from wall to wall. The same wall twice needs a landing": "Duvardan duvara zıpla. Aynı duvara iki kez zıplamak için yere basmalısın",
 	"Equip modifiers from the pause menu ({pause})": "Modifiyeleri duraklatma menüsünden kuşan ({pause})",
 	# Modifiers
 	"Keen Edge": "Keskin Ağız",
